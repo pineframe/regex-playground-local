@@ -1,0 +1,23 @@
+AGENTS.md# Compiled / caches
+__pycache__/
+*.pyc
+
+# Editors
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Env
+.env
+.venv/
+
+# Node (in case)
+node_modules/
+
+# Build
+dist/
+build/
