@@ -6,3 +6,16 @@ Goals:
 - Quick CLI to run regexes on files/stdin
 - Minimal HTML page to test patterns in-browser locally
 - No external deps, solo-friendly commits
+
+Examples:
+- CLI: echo 'foo' | cli/regexc.py 'f(o+)' '' -
+- Web: open web/index.html
+
+Flags:
+- i: ignore case
+- m: multiline
+- s: dotall
+
+Troubleshooting:
+- Python 3.8+ recommended
+- For large files, pipe via '-'
