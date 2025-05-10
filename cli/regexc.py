@@ -8,7 +8,7 @@ def run(pattern, flags_str, text):
     if 's' in flags_str: flags |= re.DOTALL
     try:
         rx = re.compile(pattern, flags)
-        matches = [m.group(0) for m in rx.finditer(text)]
+        matches = [{ 'match': m.group(0), 'span': m.span() } for m in rx.finditer(text)]
         return {'ok': True, 'count': len(matches), 'matches': matches}
     except re.error as e:
         return {'ok': False, 'error': str(e)}
@@ -23,6 +23,7 @@ def main():
     data = sys.stdin.read() if target == '-' else open(target, 'r', encoding='utf-8').read()
     out = run(pattern, flags_str, data)
     print(json.dumps(out, ensure_ascii=False))
+    if not out.get('ok'): sys.exit(1)
 
 if __name__ == '__main__':
     main()
