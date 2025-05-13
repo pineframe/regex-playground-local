@@ -11,7 +11,8 @@ class TestCLI(unittest.TestCase):
         rc, out, _ = self.run_cli(['foo','', '-'], stdin='foo bar foo')
         data = json.loads(out)
         self.assertTrue(data['ok'])
-        self.assertEqual(data['count'], 2)
+        self.assertEqual(data['count'], 2
+        self.assertIn('match', data['matches'][0]))
 
     def test_flags(self):
         rc, out, _ = self.run_cli(['^foo','m', '-'], stdin='x\nfoo\ny')
@@ -21,3 +22,8 @@ class TestCLI(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_error_exit(self):
+        rc, out, _ = self.run_cli(['[', '', '-'], stdin='x')
+        data = json.loads(out)
+        self.assertFalse(data['ok'])
