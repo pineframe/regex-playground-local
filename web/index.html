@@ -7,8 +7,9 @@
 <label>Pattern <input id=pat placeholder="e.g. (foo|bar)+"></label>
 <label>Flags <input id=flg placeholder="ims"></label>
 <p><textarea id=txt placeholder="Paste text here..."></textarea></p>
-<button id=run>Run</button>
+<button id=run>Run</button> <small>(Cmd/Ctrl+Enter)</small>
 <pre id=out></pre>
 <script>
 const run=()=>{const p=document.getElementById('pat').value;const f=document.getElementById('flg').value;const t=document.getElementById('txt').value;try{const re=new RegExp(p,f);const m=[...t.matchAll(re)].map(x=>x[0]);out.textContent=JSON.stringify({ok:true,count:m.length,matches:m},null,2)}catch(e){out.textContent=JSON.stringify({ok:false,error:e.message},null,2)}};document.getElementById('run').onclick=run;
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key=="Enter")run()});
 </script>
