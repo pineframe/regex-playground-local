@@ -19,3 +19,7 @@ Flags:
 Troubleshooting:
 - Python 3.8+ recommended
 - For large files, pipe via '-'
+
+Tips:
+- Use small test snippets first
+- Prefer explicit character classes
