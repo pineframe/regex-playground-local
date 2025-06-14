@@ -2,6 +2,7 @@
 import re, sys, json
 
 def run(pattern, flags_str, text):
+    # simple helper; no backtracking tricks here
     flags = 0
     if 'i' in flags_str: flags |= re.IGNORECASE
     if 'm' in flags_str: flags |= re.MULTILINE
